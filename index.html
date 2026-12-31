@@ -29,7 +29,7 @@
 <body>
 <form class="card" id="f" autocomplete="on">
   <h1>WatchTower</h1>
-  <p>Upstate New York deal flow, news, officials and institutions. Read-only, research as of 2026-12-28.</p>
+  <p>Upstate New York deal flow, news, officials and institutions. Read-only, research as of 2026-12-30.</p>
   <label for="pw">Passcode</label>
   <input type="password" id="pw" autocomplete="current-password" required autofocus>
   <div class="row"><input type="checkbox" id="rem"><label for="rem" style="margin:0;font-weight:400">Remember on this device</label></div>
@@ -63,7 +63,7 @@ async function unlock(pass,remember){
              say("That passcode didn't work.");go.disabled=false;pw.select();return}
     const html=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
     try{remember?localStorage.setItem(KEY,pass):localStorage.removeItem(KEY)}catch(_){}
-    document.open();document.write(html);document.close();
+    document.open();document.write('<!DOCTYPE html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'+html);document.close();
   }catch(e){
     say(e.message==="load"?"Couldn't load the data. Check your connection and try again.":"Something went wrong opening WatchTower.");
     go.disabled=false;
